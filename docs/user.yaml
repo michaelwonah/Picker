@@ -1,0 +1,85 @@
+openapi: 3.0.0
+info:
+  title: documentation for user
+  version: 1.0.0
+  description: spliter for user
+paths:
+  /api/v1/user:
+    post:
+      summary: create user
+      tags: [users]
+      requestBody:
+        required: true
+        content: 
+          application/json:
+            schema:
+              type: object
+              required:
+                - fullname
+                - email
+                - phoneNumber
+                - password
+              properties:
+                fullname:
+                  type: string
+                  example: john deo
+                email:
+                  type: string
+                  example: deo@gmail.com
+                phoneNumber:
+                  type: string
+                  example: 09022222222
+                password:
+                  type: string
+                  example: Thecurje@
+      responses:
+        "201":  
+          description: user created successfully
+              
+
+  /api/v1/user/login:
+    post:
+      summary: login user
+      tags: [users]
+      requestBody:
+        required: true
+        content: 
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties: 
+                email:
+                  type: string
+                  example: deo@gmail.com
+                password:
+                  type: string
+      responses:
+        "201":
+          description: login successfully
+
+
+  /api/v1/user/login/verifyEmail:
+    post:
+      summary: verify email 
+      tags: [users]
+      requestBody:
+        required: true
+        content: 
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - otp
+              properties: 
+                email:
+                  type: string
+                  example: deo@gmail.com
+                otp:
+                  type: string
+      responses:
+        "201":
+          description: email verified successfully
